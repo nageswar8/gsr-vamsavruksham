@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAMSAVRUKSHAM PAYMENT</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sree+Krushnadevaraya&display=swap');
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="payment-page">
+  <main class="payment-shell">
+    <section class="payment-card">
+      <a class="back-button" href="home.html">HOME</a>
+      <a class="back-button" href="index.html">BACK EDIT</a>
+      <p class="payment-kicker">ONLINE PAYMENT</p>
+      <h1>VAMSAVRUKSHAM PRINT PAYMENT</h1>
+      <p class="payment-copy">Final result print open avvali ante payment complete cheyyandi.</p>
+
+      <div class="payment-summary">
+        <div>
+          <span>Application No</span>
+          <strong id="paymentApplicationNo">-</strong>
+        </div>
+        <div>
+          <span>Mobile No</span>
+          <strong id="paymentMobile">-</strong>
+        </div>
+        <div>
+          <span>Family Members</span>
+          <strong id="paymentMemberCount">0</strong>
+        </div>
+        <div>
+          <span>Print Fee</span>
+          <strong id="paymentAmount">Rs. 99</strong>
+        </div>
+      </div>
+
+      <button type="button" class="pay-button" id="payNow">PAY NOW</button>
+      <button type="button" class="secondary-button demo-pay-button" id="demoPay">DEMO PAYMENT SUCCESS</button>
+      <p class="payment-note" id="paymentStatus">Razorpay online checkout ready.</p>
+    </section>
+  </main>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+RAZORPAY LIVE READY STEPS
+
+1. Open this file:
+   C:\Users\ganga\Downloads\latest\razorpay-live.env
+
+2. Replace:
+   RAZORPAY_KEY_ID="rzp_test_Sxcbeo72W1uMPC"
+   RAZORPAY_KEY_SECRET="IAbWgUjdQhFmvV0b1HwNtQZs"
+
+3. Amount:
+   PAYMENT_AMOUNT=9900 means Rs. 99
+   Rs. 50 = 5000
+   Rs. 100 = 10000
+
+4. Start live server:
+   Open PowerShell and run:
+   cd C:\Users\ganga\Downloads\latest
+   .\start-live.ps1
+
+5. Open:
+   http://localhost:3000/home.html
+
+6. Test server start:
+   cd C:\Users\ganga\Downloads\latest
+   .\start-test.ps1
+
+IMPORTANT:
+- Keep RAZORPAY_KEY_SECRET private.
+- Do not put key secret in payment.js or any HTML file.
+- For live payments, Razorpay KYC/live account must be active.

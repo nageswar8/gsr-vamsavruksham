@@ -1,0 +1,991 @@
+:root {
+  color-scheme: light;
+  --bg: #eef3f1;
+  --paper: #ffffff;
+  --ink: #1f1b16;
+  --muted: #66706d;
+  --line: #d8e0dc;
+  --accent: #0f766e;
+  --accent-dark: #0b514c;
+  --danger: #9f2f28;
+  --gold: #b5812d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.08), transparent 32%),
+    linear-gradient(315deg, rgba(181, 129, 45, 0.1), transparent 30%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 20px;
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 28px 0 44px;
+}
+
+.app-header {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 24px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: var(--accent-dark);
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  letter-spacing: 0;
+}
+
+.app-header p,
+h2 {
+  margin: 0;
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  letter-spacing: 0;
+}
+
+.app-header p {
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.form-panel,
+.data-panel,
+.chart-panel,
+.result-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 14px 34px rgba(48, 38, 24, 0.12);
+}
+
+.form-panel,
+.data-panel,
+.chart-panel,
+.result-panel {
+  padding: 20px;
+}
+
+h2 {
+  color: var(--accent-dark);
+  font-size: 1.2rem;
+}
+
+form {
+  display: grid;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.field-row {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  color: var(--muted);
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 10px;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(15, 118, 110, 0.18);
+}
+
+button {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 9px 12px;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+.app-page {
+  font-size: 17px;
+}
+
+.app-page .app-shell {
+  width: min(1080px, calc(100% - 24px));
+  padding: 18px 0 32px;
+}
+
+.app-page .app-header {
+  position: relative;
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 12px 28px rgba(19, 38, 34, 0.1);
+  padding: 16px 18px;
+}
+
+.app-page .app-header h1 {
+  font-size: clamp(2rem, 4.8vw, 3.6rem);
+  line-height: 0.95;
+}
+
+.app-page .app-header p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.header-home-link {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border-radius: 7px;
+  background: #e9f2f0;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 5px 10px;
+  text-decoration: none;
+}
+
+.app-page .workspace {
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.app-page .form-panel,
+.app-page .data-panel,
+.app-page .chart-panel {
+  border: 1px solid rgba(15, 118, 110, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 28px rgba(19, 38, 34, 0.09);
+}
+
+.app-page .form-panel,
+.app-page .data-panel,
+.app-page .chart-panel {
+  padding: 14px;
+}
+
+.app-page h2 {
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.app-page form {
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.app-page .field-row {
+  gap: 4px;
+}
+
+.app-page label {
+  font-size: 0.72rem;
+}
+
+.app-page input,
+.app-page select,
+.app-page button {
+  min-height: 36px;
+  border-radius: 7px;
+}
+
+.app-page input,
+.app-page select {
+  padding: 5px 9px;
+  font-size: 0.95rem;
+}
+
+.app-page button {
+  font-size: 0.82rem;
+  padding: 6px 10px;
+}
+
+.app-page .action-grid {
+  grid-template-columns: 1fr 88px;
+  gap: 8px;
+}
+
+.app-page .danger-button {
+  margin-top: 10px;
+}
+
+.app-page .final-button {
+  margin-top: 8px;
+}
+
+.app-page .panel-head {
+  margin-bottom: 10px;
+}
+
+.payment-page,
+.lookup-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 18px;
+}
+
+.payment-shell {
+  width: min(440px, 100%);
+}
+
+.home-shell {
+  width: min(520px, 100%);
+}
+
+.payment-card {
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 42px rgba(19, 38, 34, 0.14);
+  padding: 20px;
+}
+
+.payment-kicker {
+  margin: 18px 0 4px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.payment-card h1 {
+  margin: 0;
+  color: var(--accent-dark);
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  line-height: 1;
+}
+
+.payment-copy,
+.payment-note {
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.payment-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.payment-summary div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fbfa;
+  padding: 12px;
+}
+
+.payment-summary span,
+.payment-summary strong {
+  display: block;
+}
+
+.payment-summary span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.payment-summary strong {
+  color: var(--ink);
+  font-size: 1.35rem;
+}
+
+.pay-button {
+  background: var(--accent);
+}
+
+.demo-pay-button {
+  margin-top: 10px;
+}
+
+.payment-error {
+  color: var(--danger);
+  font-weight: 800;
+}
+
+.old-print-link {
+  display: inline-grid;
+  width: 100%;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  border-radius: 7px;
+  background: #e9f2f0;
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.old-print-link:hover {
+  background: #dcebe8;
+}
+
+.lookup-form {
+  margin-top: 16px;
+}
+
+.lookup-results {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.old-print-card {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fbfa;
+  padding: 12px;
+}
+
+.old-print-card strong,
+.old-print-card span {
+  display: block;
+}
+
+.old-print-card span,
+.old-print-card p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.start-card {
+  display: grid;
+  gap: 10px;
+}
+
+.start-card .payment-copy,
+.start-card .payment-kicker {
+  margin: 0;
+}
+
+.start-link {
+  margin-top: 0;
+}
+
+.home-card {
+  text-align: center;
+}
+
+.home-card button,
+.home-card .old-print-link {
+  min-height: 46px;
+  font-size: 0.95rem;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 10px;
+}
+
+.secondary-button {
+  border: 1px solid var(--line);
+  background: #eee3d3;
+  color: var(--ink);
+}
+
+.secondary-button:hover {
+  background: #e4d4c0;
+}
+
+.danger-button {
+  margin-top: 14px;
+  background: var(--danger);
+}
+
+.final-button {
+  margin-top: 10px;
+  background: var(--gold);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#memberCount {
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--accent-dark);
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+
+.member-list {
+  display: grid;
+  gap: 10px;
+}
+
+.empty-state,
+.member-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 13px;
+}
+
+.empty-state {
+  color: var(--muted);
+}
+
+.member-card {
+  display: grid;
+  gap: 8px;
+}
+
+.member-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.member-title strong {
+  font-size: 1.25rem;
+}
+
+.badge {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgba(181, 129, 45, 0.14);
+  color: #7a5115;
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 9px;
+}
+
+.member-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.member-meta span {
+  border-radius: 999px;
+  background: #f4eee4;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 3px 8px;
+}
+
+.link-line {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.card-actions button {
+  min-height: 36px;
+  font-size: 0.82rem;
+}
+
+.card-actions button:last-child {
+  border: 1px solid rgba(159, 47, 40, 0.28);
+  background: #f3dedb;
+  color: var(--danger);
+}
+
+.chart-panel,
+.result-panel {
+  margin-top: 18px;
+}
+
+.family-chart,
+.result-chart {
+  display: grid;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.generation-row {
+  min-width: 760px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+}
+
+.generation-title {
+  color: var(--accent-dark);
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.generation-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.chart-person {
+  position: relative;
+  min-width: 170px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: #fffdf8;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.chart-person strong,
+.chart-person span {
+  display: block;
+}
+
+.chart-person span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.chart-arrow {
+  color: var(--gold);
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.declaration {
+  margin: 22px 0 0;
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.signature-area {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(260px, 100%);
+  margin: 34px 0 0 auto;
+}
+
+.signature-line {
+  display: block;
+  width: 100%;
+  height: 38px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.signature-area strong {
+  font-size: 1.1rem;
+}
+
+.print-button {
+  width: fit-content;
+  min-width: 130px;
+  margin-top: 22px;
+}
+
+.result-page {
+  background: #f3f3ef;
+}
+
+.result-sheet {
+  width: min(1120px, calc(100% - 28px));
+  min-height: 720px;
+  margin: 18px auto;
+  border: 1px solid #111;
+  background: #fff;
+  color: #050505;
+  padding: 28px 18px 26px;
+  overflow-x: auto;
+}
+
+.result-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.result-title {
+  margin: 0 0 18px;
+  color: #050505;
+  font-size: 4.2rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0 auto 14px;
+  font-size: 0.95rem;
+}
+
+.result-meta span {
+  border: 1px solid #111;
+  padding: 4px 8px;
+}
+
+.back-button {
+  display: inline-grid;
+  min-height: 40px;
+  min-width: 120px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #eee;
+  color: #111;
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.model-tree {
+  min-width: 980px;
+  padding: 6px 0 38px;
+  text-align: center;
+}
+
+.pedigree-root,
+.pedigree-children {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pedigree-root {
+  gap: 34px;
+}
+
+.pedigree-node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 34px 10px 0;
+}
+
+.pedigree-root > .pedigree-node {
+  padding-top: 0;
+}
+
+.pedigree-node::before,
+.pedigree-node::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 34px;
+  border-top: 2px solid #111;
+}
+
+.pedigree-node::before {
+  right: 50%;
+}
+
+.pedigree-node::after {
+  left: 50%;
+  border-left: 2px solid #111;
+}
+
+.pedigree-node:first-child::before,
+.pedigree-node:last-child::after {
+  border-top: 0;
+}
+
+.pedigree-node:only-child::before,
+.pedigree-node:only-child::after,
+.pedigree-root > .pedigree-node::before,
+.pedigree-root > .pedigree-node::after {
+  display: none;
+}
+
+.pedigree-children {
+  position: relative;
+  margin-top: 34px;
+}
+
+.pedigree-children::before {
+  content: "";
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  height: 34px;
+  border-left: 2px solid #111;
+}
+
+.family-unit-model {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  min-height: 92px;
+}
+
+.family-unit-model .person-box-model + .person-box-model {
+  position: relative;
+}
+
+.family-unit-model .person-box-model + .person-box-model::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: calc(100% + 4px);
+  width: 20px;
+  border-top: 2px solid #111;
+}
+
+.person-box-model {
+  min-width: 150px;
+  max-width: 190px;
+  line-height: 1.28;
+  text-align: center;
+}
+
+.person-box-model strong {
+  display: block;
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.person-box-model span {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.result-sheet .declaration {
+  max-width: 920px;
+  margin: 20px auto 0;
+  border-top: 1px solid #111;
+  color: #050505;
+  text-align: left;
+}
+
+.result-sheet .signature-area {
+  max-width: 260px;
+  margin-right: 80px;
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 18px;
+  }
+
+  .app-shell {
+    width: min(100% - 18px, 1200px);
+    padding-top: 18px;
+  }
+
+  .form-panel,
+  .data-panel,
+  .chart-panel,
+  .result-panel {
+    padding: 15px;
+  }
+
+  .action-grid,
+  .card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-head,
+  .member-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  * {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+
+  html,
+  body {
+    width: 297mm;
+    min-height: 210mm;
+    background: #fff;
+    font-size: 14px;
+  }
+
+  .form-panel,
+  .data-panel,
+  .chart-panel,
+  .app-header,
+  .print-button {
+    display: none;
+  }
+
+  .app-shell {
+    width: 100%;
+    padding: 0;
+  }
+
+  .result-panel {
+    display: block !important;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .result-actions {
+    display: none;
+  }
+
+  .result-sheet {
+    width: 281mm;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    background: #fff !important;
+    padding: 6mm;
+    overflow: visible;
+    page-break-inside: avoid;
+  }
+
+  .model-tree {
+    min-width: 0;
+    width: 100%;
+    transform-origin: top center;
+  }
+
+  .result-title {
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+  }
+
+  .result-meta {
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+  }
+
+  .person-box-model {
+    min-width: 120px;
+    max-width: 150px;
+  }
+
+  .person-box-model strong {
+    font-size: 0.82rem;
+  }
+
+  .person-box-model span {
+    font-size: 0.88rem;
+  }
+
+  .family-unit-model {
+    gap: 18px;
+    min-height: 74px;
+  }
+
+  .pedigree-root {
+    gap: 18px;
+  }
+
+  .pedigree-node {
+    padding: 26px 5px 0;
+  }
+
+  .pedigree-children {
+    margin-top: 26px;
+  }
+
+  .pedigree-node::before,
+  .pedigree-node::after {
+    height: 26px;
+  }
+
+  .pedigree-children::before {
+    top: -26px;
+    height: 26px;
+  }
+
+  .result-sheet .declaration {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .result-sheet .signature-area {
+    margin-top: 16px;
+    margin-right: 30px;
+  }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAMSAVRUKSHAM OLD APPLICATION EDIT</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sree+Krushnadevaraya&display=swap');
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="lookup-page">
+  <main class="payment-shell">
+    <section class="payment-card">
+      <a class="back-button" href="home.html">HOME</a>
+      <p class="payment-kicker">OLD APPLICATION</p>
+      <h1>EDIT APPLICATION</h1>
+      <p class="payment-copy">Application no or mobile no enter chesi old application edit cheyyandi.</p>
+
+      <form id="oldApplicationForm" class="lookup-form">
+        <div class="field-row">
+          <label for="lookupValue">APPLICATION NO / MOBILE NO</label>
+          <input id="lookupValue" type="text" placeholder="VV2026000001 or 10 digit mobile" required />
+        </div>
+        <button type="submit">SEARCH APPLICATION</button>
+      </form>
+
+      <div id="lookupResults" class="lookup-results"></div>
+    </section>
+  </main>
+
+  <script src="old-application.js"></script>
+</body>
+</html>

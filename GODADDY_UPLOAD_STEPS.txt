@@ -1,0 +1,49 @@
+GODADDY LIVE UPLOAD STEPS
+
+IMPORTANT:
+This project needs Node.js backend because Razorpay key secret and payment verification must run on server.
+If your GoDaddy hosting has no "Setup Node.js App" or "Application Manager", use GoDaddy VPS/Web Hosting Plus with Node support.
+
+FILES TO UPLOAD:
+- app.js
+- server.js
+- package.json
+- all .html files
+- all .js files except local-only start scripts are optional
+- styles.css
+
+DO NOT UPLOAD REAL SECRET IN PUBLIC FILES.
+Do not put RAZORPAY_KEY_SECRET in payment.js, HTML, or public files.
+
+CPANEL NODE APP SETTINGS:
+1. Login to GoDaddy.
+2. Open your hosting cPanel.
+3. Find Software -> Setup Node.js App / Application Manager.
+4. Create Application.
+5. Node version: 18 or higher.
+6. Application root: your uploaded project folder.
+7. Application startup file: app.js.
+8. Application URL: your domain or subdomain.
+
+ENVIRONMENT VARIABLES:
+Set these in Node.js app environment variables:
+
+RAZORPAY_KEY_ID=rzp_live_your_live_key_id
+RAZORPAY_KEY_SECRET=your_live_key_secret
+PAYMENT_AMOUNT=9900
+PAYMENT_CURRENCY=INR
+
+Amount is in paise:
+Rs. 99 = 9900
+Rs. 150 = 15000
+
+AFTER UPLOAD:
+1. Restart Node.js app in cPanel.
+2. Open your domain.
+3. Test New Application.
+4. Make one small live payment.
+5. Check Razorpay Dashboard -> Payments.
+
+IF NODE APP OPTION IS MISSING:
+Ask GoDaddy support: "Does my hosting plan support Node.js Application Manager / Setup Node.js App?"
+If they say no, you need VPS/Web Hosting Plus/another Node hosting. Static cPanel upload alone cannot run Razorpay live verification safely.

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAMSAVRUKSHAM</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sree+Krushnadevaraya&display=swap');
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>VAMSAVRUKSHAM</h1>
+      <p>APPLICATION FORM</p>
+      <a class="header-home-link" href="home.html">HOME</a>
+    </header>
+
+    <main class="workspace">
+      <section class="form-panel">
+        <h2>APPLICATION FORM</h2>
+        <form id="familyForm">
+          <input type="hidden" id="editId" />
+
+          <div class="field-row">
+            <label for="applicationNo">APPLICATION NO / ORDER ID</label>
+            <input id="applicationNo" name="applicationNo" type="text" readonly />
+          </div>
+
+          <div class="field-row">
+            <label for="mobile">MOBILE NO</label>
+            <input id="mobile" name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required />
+          </div>
+
+          <div class="field-row">
+            <label for="name">NAME</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+
+          <div class="field-row">
+            <label for="age">AGE</label>
+            <input id="age" name="age" type="number" min="0" max="150" required />
+          </div>
+
+          <div class="field-row">
+            <label for="gender">GENDER</label>
+            <select id="gender" name="gender" required>
+              <option value="">SELECT</option>
+              <option value="Male">MALE</option>
+              <option value="Female">FEMALE</option>
+              <option value="Other">OTHER</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="status">STATUS</label>
+            <select id="status" name="status" required>
+              <option value="">SELECT</option>
+              <option value="జీవించివున్నారు">జీవించివున్నారు</option>
+              <option value="డైడ్">డైడ్</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="relation">RELATION</label>
+            <select id="relation" name="relation" required>
+              <option value="">SELECT</option>
+              <option value="Root">ROOT PERSON</option>
+              <option value="Father">FATHER</option>
+              <option value="Mother">MOTHER</option>
+              <option value="Husband">HUSBAND</option>
+              <option value="Wife">WIFE</option>
+              <option value="Son">SON</option>
+              <option value="Daughter">DAUGHTER</option>
+              <option value="Brother">BROTHER</option>
+              <option value="Sister">SISTER</option>
+              <option value="Grandson">GRANDSON</option>
+              <option value="Granddaughter">GRANDDAUGHTER</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="generation">GENERATION'S</label>
+            <select id="generation" name="generation" required>
+              <option value="">SELECT</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="linkedTo">DIRECTION / LINK TO</label>
+            <select id="linkedTo" name="linkedTo">
+              <option value="">NO LINK</option>
+            </select>
+          </div>
+
+          <div class="action-grid">
+            <button type="submit" id="saveButton">ADD MEMBER</button>
+            <button type="button" class="secondary-button" id="clearForm">CLEAR</button>
+          </div>
+        </form>
+
+        <button type="button" class="danger-button" id="resetAll">TOTAL NEW RESET</button>
+        <button type="button" class="final-button" id="finalSubmit">FINAL SUBMIT NEXT</button>
+        <a class="old-print-link" href="old-print.html">OLD PRINT DOWNLOAD</a>
+      </section>
+
+      <section class="data-panel">
+        <div class="panel-head">
+          <h2>FAMILY MEMBERS</h2>
+          <span id="memberCount">0 MEMBERS</span>
+        </div>
+        <div id="memberList" class="member-list"></div>
+      </section>
+    </main>
+
+    <section class="chart-panel">
+      <div class="panel-head">
+        <h2>FAMILY CHART WITH DIRECTION ARROW MARK</h2>
+      </div>
+      <div id="familyChart" class="family-chart"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
