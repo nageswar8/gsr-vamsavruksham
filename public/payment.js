@@ -53,25 +53,7 @@ payNow.addEventListener("click", async () => {
       contact: application.mobileNo || "",
     },
     notes: {
-      applicationNo: application.applicationNo,
-    },
-    config: {
-      display: {
-        blocks: {
-          upi_only: {
-            name: "Pay via UPI",
-            instruments: [
-              {
-                method: "upi",
-              },
-            ],
-          },
-        },
-        sequence: ["block.upi_only"],
-        preferences: {
-          show_default_blocks: false,
-        },
-      },
+      applicationNo: application.applicationNo
     },
     retry: {
       enabled: true,
