@@ -666,9 +666,9 @@ button:hover {
 }
 
 .result-title {
-  margin: 0 0 18px;
+  margin: 6px 0 26px;
   color: #050505;
-  font-size: 4.2rem;
+  font-size: 4.8rem;
   line-height: 1.1;
   text-align: center;
 }
@@ -704,7 +704,7 @@ button:hover {
 
 .model-tree {
   min-width: 980px;
-  padding: 6px 0 38px;
+  padding: 8px 0 46px;
   text-align: center;
 }
 
@@ -820,15 +820,19 @@ button:hover {
 
 .result-sheet .declaration {
   max-width: 920px;
-  margin: 20px auto 0;
+  margin: 28px auto 0;
   border-top: 1px solid #111;
+  padding-top: 16px;
   color: #050505;
   text-align: left;
+  font-family: "Sree Krushnadevaraya", "Nirmala UI", serif;
+  font-size: 1.35rem;
+  line-height: 1.65;
 }
 
 .result-sheet .signature-area {
   max-width: 260px;
-  margin-right: 80px;
+  margin: 36px 80px 0 auto;
 }
 
 @media (max-width: 900px) {

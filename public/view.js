@@ -1,7 +1,6 @@
 const modelTree = document.querySelector("#modelTree");
 const printResult = document.querySelector("#printResult");
 const downloadPdf = document.querySelector("#downloadPdf");
-const resultMeta = document.querySelector("#resultMeta");
 
 let application = null;
 let members = [];
@@ -26,7 +25,6 @@ async function init() {
     }
     application = data;
     members = getUniqueMembers(data.members || []);
-    renderResultMeta();
 
     if (application.status !== "PAID") {
       modelTree.innerHTML = `<div class="empty-state">Payment complete ayyaka result print open avuthundi.</div>`;
@@ -52,13 +50,6 @@ function autoPrintAfterPayment() {
   if (params.get("print") === "1") {
     setTimeout(() => window.print(), 600);
   }
-}
-
-function renderResultMeta() {
-  resultMeta.innerHTML = `
-    <span>Application No: <strong>${escapeHtml(application.applicationNo || "-")}</strong></span>
-    <span>Mobile No: <strong>${escapeHtml(application.mobileNo || "-")}</strong></span>
-  `;
 }
 
 function renderModelTree() {
@@ -145,7 +136,7 @@ function createTreeNode(member, visited, rendered) {
 function createPersonBox(member) {
   const box = document.createElement("div");
   box.className = "person-box-model";
-  const ageText = member.age ? ` (${escapeHtml(member.age)} yrs)` : "";
+  const ageText = member.age ? ` (${escapeHtml(member.age)} సంవత్సరాలు)` : "";
   const relation = relationLabel(member.relation);
   box.innerHTML = `
     <strong>${escapeHtml(member.name)}${ageText}</strong>
@@ -170,16 +161,16 @@ function choosePairRoot(items, preferredRelations) {
 function relationLabel(relation) {
   const labels = {
     Root: "",
-    Father: "Father",
-    Mother: "Mother",
-    Husband: "Husband",
-    Wife: "Wife",
-    Son: "Son",
-    Daughter: "Daughter",
-    Brother: "Brother",
-    Sister: "Sister",
-    Grandson: "Grandson",
-    Granddaughter: "Granddaughter",
+    Father: "తండ్రి",
+    Mother: "తల్లి",
+    Husband: "భర్త",
+    Wife: "భార్య",
+    Son: "కుమారుడు",
+    Daughter: "కుమార్తె",
+    Brother: "సోదరుడు",
+    Sister: "సోదరి",
+    Grandson: "మనవడు",
+    Granddaughter: "మనవరాలు",
   };
 
   return labels[relation] || relation;
